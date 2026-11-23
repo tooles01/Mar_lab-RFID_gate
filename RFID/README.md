@@ -18,6 +18,8 @@ Each reader runs in its own thread.
 ---
 
 # Setup
+
+**Note: Instructions for Ubuntu only*
 1. Download/clone this folder.
 2. Open the terminal and navigate to the directory this folder is stored in.
 
@@ -40,6 +42,16 @@ Each reader runs in its own thread.
     sudo apt install python3-pip
     ```
 
+    If `error: externally-managed-environment`, try this
+    ```bash
+    sudo apt install python3-evdev
+    pip install evdev
+    ```
+
+<br>
+
+---
+
 # Quick Start
 1. Open the terminal and navigate to the directory this folder is stored in.
 2. Activate the virtual environment
@@ -56,7 +68,6 @@ Each reader runs in its own thread.
     ```bash
     python read_RFID.py
     ```
-
 <br>
 
 ---
