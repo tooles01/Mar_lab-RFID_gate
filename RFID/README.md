@@ -20,34 +20,52 @@ Each reader runs in its own thread.
 # Setup
 
 **Note: Instructions for Ubuntu only*
-1. Download/clone this folder.
-2. Open the terminal and navigate to the directory this folder is stored in.
 
-3. Create a virtual environment.
+1. Open a terminal
+2. Navigate to the directory you want to store these files
+   ```bash
+   cd <folder_you_want>
+   ```
+3. Clone this repository & navigate into that folder
+   ```bash
+   git clone https://github.com/tooles01/Mar_lab-RFID_gate.git
+   cd Mar_lab-RFID_gate/RFID
+   ```
+
+    **Note:** If git is not installed:
+    - Click the green "<>Code" button above
+    - Click "Download ZIP"
+    - Extract the files. Copy the extracted folder into the desired directory
+    - Rename the folder "Mar_lab-Food_delivery"
+    - Go back to the open terminal and type in:
+        ```bash
+        cd Mar_lab-RFID_gate/RFID
+        ```
+
+4. Create a virtual environment.
     ```bash
     python3 -m venv .venv
     ```
 
-4. Activate the virtual environment
+5. Activate the virtual environment
     ```bash
     source .venv/bin/activate
     ```
-5. Install the required packages by entering
+6. Install the required packages by entering
     ```bash
-    sudo pip install evdev
+    sudo pip install evdev pyqt5
     ```
     
-    If `Command 'pip' not found`, install pip by running
-    ```bash
-    sudo apt install python3-pip
-    ```
-
     If `error: externally-managed-environment`, try this
     ```bash
     sudo apt install python3-evdev
     pip install evdev
     ```
 
+    If `Command 'pip' not found`, install pip by running
+    ```bash
+    sudo apt install python3-pip
+    ```
 <br>
 
 ---
@@ -66,8 +84,10 @@ Each reader runs in its own thread.
 
 4. Run the program:
     ```bash
-    python read_RFID.py
+    python3 read_RFID.py
     ```
+5. To end the program: `Ctrl + C`
+
 <br>
 
 ---
