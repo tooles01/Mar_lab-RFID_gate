@@ -1,9 +1,7 @@
 '''
 RFID_reader_GUI
 
-
 Converting previous functions into a GUI
-
 
 
 11/25/2026
@@ -75,6 +73,7 @@ class RFIDKeyboardListener(QObject):
             self.tag_scanned.emit(data)
 
 class app(QGroupBox):
+
     def __init__(self, port=""):
         super().__init__()
         self.port = port
@@ -94,13 +93,14 @@ class app(QGroupBox):
 
         self.create_data_receive_box()
 
-        layout = QGridLayout()
-        layout.addWidget(self.check_for_readers_wid,    0,0)
-        layout.addWidget(self.data_receive_box,         0,1)
+        layout = QVBoxLayout()
+        layout.addWidget(self.check_for_readers_wid)
+        layout.addWidget(self.data_receive_box)
         self.setLayout(layout)
 
     def create_data_receive_box(self):
         self.data_receive_box = QGroupBox()
+        self.receive_layout = QGridLayout()
 
         self.messages_received_display = QTextEdit(readOnly=True)
         self.clear_btn = QPushButton("Clear")
@@ -109,16 +109,17 @@ class app(QGroupBox):
         data_receive_box_layout = QFormLayout()
         data_receive_box_layout.addRow(QLabel("Data received:"),self.clear_btn)
         data_receive_box_layout.addRow(self.messages_received_display)
+        data_receive_box_layout.addRow(self.receive_layout)
         self.data_receive_box.setLayout(data_receive_box_layout)
 
     def check_for_connected_RFID_readers(self):
-        logger.debug("Scanning for connected RFID readers...")#\n")
-        RFID_readers = get_RFID_devices()
+        logger.debug("Scanning for connected RFID readers...")
+        self.RFID_readers = get_RFID_devices()
 
-        if RFID_readers:
+        if self.RFID_readers:
             '''Print info about each reader'''
-            logger.info(f"Identified {len(RFID_readers)} RFID reader(s), Connected to ports:")
-            for device in RFID_readers:
+            logger.info(f"Identified {len(self.RFID_readers)} RFID reader(s), Connected to ports:")
+            for device in self.RFID_readers:
                 logger.info(f"  -->  {device.get('port_name')}")
             logger.info("=" * 60)
             logger.info("Monitoring for keyboard events...")
@@ -130,8 +131,28 @@ class app(QGroupBox):
             logger.warning("No RFID readers found.")
             self.rfid_listener.enabled = False
 
+        self.update_GUI()
+
+        # TODO after this: make display boxes for each available RFID reader
+
+    def update_GUI(self):
+        # update GUI with the number of display boxes for the number of RFID readers connected
+        # temp: just do 2
+        
+        self.rfid1_display = QTextEdit(readOnly=True)
+        self.rfid2_display = QTextEdit(readOnly=True)
+        
+        #self.receive_layout = QGridLayout()
+        self.receive_layout.addWidget(QLabel("RFID_Gate_1:"), 0,0)    # TODO make the label = the gate that it is connected to (in config file)
+        self.receive_layout.addWidget(QLabel("RFID_Gate_2:"), 0,1)
+        self.receive_layout.addWidget(self.rfid1_display,        1,0)
+        self.receive_layout.addWidget(self.rfid2_display,        1,1)
+        
+        #self.data_receive_box.setLayout(receive_layout)
+
     def on_tag_scanned(self, data):
         '''Called each time a full tag has been received from the reader.'''
+        # TODO separate where it goes by which reader it came from
         timestamp = datetime.now().strftime('%H:%M:%S')
         logger.info(f"Tag received: {data}")
         self.messages_received_display.append(f"[{timestamp}]  {data}")
