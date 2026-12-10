@@ -1,5 +1,5 @@
 '''
-RFID_reader_GUI
+RFID_reader_GUI_2.py
 
 Converting previous functions into a GUI
 Each RFID reader is read directly from its /dev/input/eventX device in its own
@@ -268,9 +268,12 @@ class app(QGroupBox):
             return
 
         '''Print info about each reader'''
+        self.messages_received_display.append(f"Identified {len(self.RFID_readers)} RFID reader(s), Connected to ports:")
         logger.info(f"Identified {len(self.RFID_readers)} RFID reader(s), Connected to ports:")
         for device in self.RFID_readers:
+            self.messages_received_display.append(f"  -->  {device.get('port_name')}  ({device.get('dev_path')})")
             logger.info(f"  -->  {device.get('port_name')}  ({device.get('dev_path')})")
+        self.messages_received_display.append("=" * 60)
         logger.info("=" * 60)
         logger.info("Monitoring for keyboard events...")
 
@@ -397,6 +400,8 @@ class app(QGroupBox):
         self.end_record_btn.setChecked(False)
         self.end_record_btn.setEnabled(False)
         self.data_file_textedit.clear() 
+
+
 if __name__ == "__main__":
     app1 = QApplication(sys.argv)
     theWindow = app()
