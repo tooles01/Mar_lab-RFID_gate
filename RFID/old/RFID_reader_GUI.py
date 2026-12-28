@@ -3,7 +3,6 @@ RFID_reader_GUI
 
 Converting previous functions into a GUI
 
-
 11/25/2026
 '''
 
@@ -99,6 +98,8 @@ class RFIDKeyboardListener(QObject):
         if data:
             self.tag_scanned.emit(data)
 
+########################################
+# GUI
 class app(QGroupBox):
 
     def __init__(self, port=""):
@@ -181,7 +182,7 @@ class app(QGroupBox):
         # Create datafile name
         self.this_datafile_number = self.last_datafile_number + 1
         self.this_datafile_number_padded = str(self.this_datafile_number).zfill(2) # zero pad
-        data_file_name = current_date + 'RFID_' + self.this_datafile_number_padded
+        data_file_name = current_date + '_RFID_' + self.this_datafile_number_padded
         
         # GUI FEATURES
         self.data_file_name_lineEdit = QLineEdit(text=data_file_name)
