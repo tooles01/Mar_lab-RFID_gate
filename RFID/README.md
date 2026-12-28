@@ -52,18 +52,18 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
     ```bash
     source .venv/bin/activate
     ```
-6. Install the required packages
+6. Install the required packages.
     ```bash
     sudo pip install evdev pyqt5
     ```
     
-    If `error: externally-managed-environment`, try this
+    If `error: externally-managed-environment`, try this:
     ```bash
     sudo apt install python3-evdev
     pip install evdev
     ```
 
-    If `Command 'pip' not found`, install pip by running
+    If `Command 'pip' not found`, install pip by running:
     ```bash
     sudo apt install python3-pip
     ```
