@@ -6,18 +6,19 @@ Each reader runs in its own thread.
 
 Information on additional functions can be found [here](docs/RFID_Reader_Scripts.md)  
 
----
+-----------
+### Table of Contents
 
-[Setup](#setup)  
-[Quick Start](#quick-start)  
-[Requirements](#requirements)  
-[Files](#files)  
-[Notes](#notes)  
+- [Setup](#setup)
+- [Quick Start](#quick-start)
+- [Requirements](#requirements)
+- [Files](#files)
+- [Notes](#notes)
 
----
----
+-----------
 
-# Setup
+
+## Setup
 
 **Note: Instructions for Ubuntu only*
 
@@ -36,7 +37,7 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
     - Click the green "<>Code" button above
     - Click "Download ZIP"
     - Extract the files. Copy the extracted folder into the desired directory
-    - Rename the folder "Mar_lab-Food_delivery"
+    - Rename the folder "Mar_lab-RFID_gate"
     - Go back to the open terminal and type in:
         ```bash
         cd Mar_lab-RFID_gate/RFID
@@ -51,7 +52,7 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
     ```bash
     source .venv/bin/activate
     ```
-6. Install the required packages by entering
+6. Install the required packages
     ```bash
     sudo pip install evdev pyqt5
     ```
@@ -70,7 +71,7 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
 
 ---
 
-# Quick Start
+## Quick Start
 1. Open the terminal and navigate to the directory this folder is stored in.
 2. Activate the virtual environment
     ```bash
@@ -83,14 +84,14 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
 
 4. Run the GUI:
     ```bash
-    python3 RFID_reader_GUI.py
+    python3 RFID_reader_GUI_2.py
     ```
 <br>
 
 ---
 ---
 
-# Requirements
+## Requirements
 
 - Linux (reads from `/proc/bus/input/devices`)
 - Python 3
@@ -102,20 +103,31 @@ Information on additional functions can be found [here](docs/RFID_Reader_Scripts
 
 ---
 
-# Files
+## Files
+
+### Current
 
 | File | Description |
 |---|---|
-| `RFID_reader_GUI.py` | **Main script** - GUI for monitoring connected RFID readers |
-| `read_RFID.py` (outdated - replaced by `RFID_reader_GUI.py`) | **Main script** — Monitors devices and prints scans |
+| `RFID_reader_GUI_2.py` | **Main script** - GUI for monitoring multiple connected RFID readers |
 | `list_RFID_readers.py` | **Module** - Detects connected Sycreader RFID devices |
 | `config.py` | **Config file** - Maps raw USB port identifiers to human-readable labels |
 
 <br>
 
+### Outdated
+
+|||
+|---|---|
+| `RFID_reader_GUI.py` (outdated - replaced by `RFID_reader_GUI_2.py`) | **Main script** - GUI for monitoring connected RFID readers |
+| `read_RFID.py` (outdated - replaced by `RFID_reader_GUI.py`) | **Main script** — Monitors devices and prints scans |
+
+
+<br>
+
 ---
 
-# Notes
+## Notes
 
 - Each reader runs in its own thread, so multiple readers can be monitored
   simultaneously without blocking each other.
