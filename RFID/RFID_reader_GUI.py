@@ -219,6 +219,7 @@ class app(QGroupBox):
         self.RFID_readers = get_RFID_devices()
 
         if self.RFID_readers:
+            
             '''Print info about each reader'''
             logger.info(f"Identified {len(self.RFID_readers)} RFID reader(s), Connected to ports:")
             for device in self.RFID_readers:
@@ -228,33 +229,29 @@ class app(QGroupBox):
 
             # Start capturing reader keystrokes
             self.rfid_listener.enabled = True
+            
             self.messages_received_display.append("<i>Listening for RFID scans...</i>")
+        
         else:
             logger.warning("No RFID readers found.")
             self.rfid_listener.enabled = False
 
         self.update_GUI()
 
-        # TODO after this: make display boxes for each available RFID reader
-
     def update_GUI(self):
         # update GUI with the number of display boxes for the number of RFID readers connected
         # temp: just do 2
         
+        # Per-gate displays
         self.rfid1_display = QTextEdit(readOnly=True)
         self.rfid2_display = QTextEdit(readOnly=True)
-        
-        #self.receive_layout = QGridLayout()
         self.receive_layout.addWidget(QLabel("RFID_Gate_1:"), 0,0)    # TODO make the label = the gate that it is connected to (in config file)
         self.receive_layout.addWidget(QLabel("RFID_Gate_2:"), 0,1)
         self.receive_layout.addWidget(self.rfid1_display,        1,0)
         self.receive_layout.addWidget(self.rfid2_display,        1,1)
 
-        #self.data_receive_box.setLayout(receive_layout)
-
     def on_tag_scanned(self, data):
         '''Called each time a full tag is received.'''
-        # TODO separate where it goes by which reader it came from
         timestamp = datetime.now().strftime('%H:%M:%S')
         logger.info(f"Tag received: {data}")
         self.messages_received_display.append(f"[{timestamp}]  {data}")
@@ -346,9 +343,7 @@ class app(QGroupBox):
         self.begin_record_btn.setChecked(False)
         self.end_record_btn.setChecked(False)
         self.end_record_btn.setEnabled(False)
-        self.data_file_textedit.clear()
-
-
+        self.data_file_textedit.clear() 
 
 # TODO add a way to stop monitoring for events
 # TODO separate display box for the other gate
